@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse Festival</title>
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <img src="images/Pulse.png">
+        </div>
+
+        <div class="container">
+            <div class="logo">
+                <img src="images/Cel.png" alt="Logo" />
+            </div>
+            <nav class="mainmenu" id="mainmenu">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Sobre nosotros</a></li>
+                    <li><a href="#">Cartelera</a></li>
+                    <li><a href="#">Tickets</a></li>
+                    <li><a href="#">Ediciones</a></li>
+                </ul>
+            </nav>
+            <!-- Botón menú hamburguesa -->
+            <div class="menu-toggle" id="menu-toggle">
+                ☰
+            </div>
+        </div>
+    </header>
+
+
+    <div class="banner"><img src="images/Banners_PC.png"></div>
+    </div>
+    <section>
+        <div class="container">
+            <article>
+                <h1>Pulse festival - Medellín</h1>
+                <h3>Tres días de sonido, arte y energía sin límites <br> Agosto 15, 16 y 17 del 2026</h3><br>
+
+                <img src="images/Botón Tickets.png">
+            </article>
+            <article>
+                <h2>¡El pulso ya empezó, no te quedes fuera!</h2>
+                Vive tres días de música, arte y experiencias inmersivas con los artistas más potentes del EDM mundial.
+                Elige tu ritmo y asegura tu lugar en la vibración más grande del año.
+            </article>
+            <hr class="divider">
+
+        </div>
+    </section>
+    <section class="countdown-section">
+        <div class="container">
+            <h2>El pulso inicia en...</h2>
+            <div id="countdown">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <p>Días</p>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <p>Horas</p>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <p>Minutos</p>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <p>Segundos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <article>
+                <h1>DÍA 1 — THE AWAKENING</h1>
+                <img src="images/maqueta-dj-femenino-mezcla-en-club.png"><br>
+                El inicio del pulso.
+
+
+            </article>
+            <article>
+                <h1> DÍA 2 - THE RESONANCE</h1>
+                <img
+                    src="images/dj-masculino-trabajando-bajo-las-luces-azules-y-el-humo-en-un-estudio-contra-un-oscuro.png"><br>
+
+                El punto más alto del festival.
+            </article>
+            <article>
+                <h1>DÍA 3 - THE AFTER</h1>
+                <img src="images/mediano-disparo-joven-dj-en-la-fiesta-de-techno.png"><br>
+
+                El cierre perfecto.
+
+
+
+
+            </article>
+        </div>
+    </section>
+    <script>
+  // Fecha del festival
+  const eventDate = new Date("Aug 15, 2026 00:00:00").getTime();
+
+  const countdown = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    // Cálculo del tiempo
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor(
+      (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+    );
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    // Mostrar en el HTML
+    document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+    document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+    document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+    document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+    // Cuando llegue a 0
+    if (distance < 0) {
+      clearInterval(countdown);
+      document.getElementById("countdown").innerHTML =
+        "<h3>¡El festival ha comenzado! 🔥</h3>";
+    }
+  }, 1000);
+</script>
+
+</body>
+<footer>
+    <div class="container footer-content">
+        <div class="contacto">
+            <img src="images/boton-contacto.png" alt="Botón de contacto">
+        </div>
+
+        <nav class="footer-nav">
+            <ul>
+                <li><img src="images/Pulse.png" alt="Logo de Pulse Festival" class="logopulse"></li> 
+                <li><img src="images/FB.png" alt="Facebook"></li>
+                <li><img src="images/IG.png" alt="Instagram"></li>
+                <li><img src="images/YT.png" alt="YouTube"></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+
+
+</html>
